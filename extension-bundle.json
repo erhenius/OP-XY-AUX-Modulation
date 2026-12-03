@@ -14,7 +14,7 @@
   "patches": [
     {
       "path": "integration/extension-only-collection.patch",
-      "sha256": "2554fed3153411446d8e7c0d197d142e631925e39e88556b5466d42b3c33e796"
+      "sha256": "c55b9659b62c3d4af0a8c86817b1c4b789060534029baef2ad9e26fc81bd99c8"
     },
     {
       "path": "integration/aux-lfo-service.patch",

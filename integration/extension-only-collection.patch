@@ -1,3 +1,32 @@
+diff --git a/tests/test_extensions.py b/tests/test_extensions.py
+index 9bb5a4af..dc428576 100644
+--- a/tests/test_extensions.py
++++ b/tests/test_extensions.py
+@@ -10,7 +10,7 @@ import shutil
+ import tempfile
+ import unittest
+ from unittest import mock
+-from tooling import catalog, extensions, native
++from tooling import catalog, extensions, native, records
+ from tooling.machines import read_collection
+ from tooling.pipeline import ROOT, config, document
+ 
+@@ -46,6 +46,15 @@ class Folder:
+ 
+ 
+ class Extensions(unittest.TestCase):
++    def test_extension_only_link_has_an_empty_machine_record_table(self):
++        _, machines, _ = native.configuration(read_collection(None, (), [PROBE]))
++        selected = native.subset(machines, [])
++        assembly = records.assembly(selected)
++        self.assertIn('sdk_machine_record_count:\n    .long 0\n', assembly)
++        self.assertIn('sdk_machine_records:\n.section .bss', assembly)
++        self.assertIn(f'sdk_machine_record_space_bytes:\n    .long {records.RECORD_TABLE_BYTES}\n', assembly)
++        self.assertIn(f'sdk_machine_record_space:\n    .space {records.RECORD_TABLE_BYTES}\n', assembly)
++
+     def test_an_extension_cannot_read_the_device_identity(self):
+         with Folder() as folder:
+             source = folder.root / 'extension.cpp'
 diff --git a/tests/test_machines.py b/tests/test_machines.py
 index 205c494d..f6ba7a60 100644
 --- a/tests/test_machines.py
@@ -81,3 +110,17 @@ index 54ab398d..3ce208ba 100644
      analysis = output / 'analysis'
      analysis.mkdir()
      version = startup_label.release_version()
+diff --git a/tooling/records.py b/tooling/records.py
+index 38e74135..b6139703 100644
+--- a/tooling/records.py
++++ b/tooling/records.py
+@@ -137,7 +137,8 @@ def assembly(machines):
+     """machine_records.s: the selected machines' records in record order, their count and the
+     space the shared tables take. builder/core.mjs recordsObject writes the same object."""
+     ordered = record_order(machines)
+-    require(ordered and len({m.prefix for m in ordered}) == len(ordered), 'Duplicate machine prefix or no machines')
++    require(ordered or getattr(machines, 'extensions', ()), 'No machines or extensions selected')
++    require(len({m.prefix for m in ordered}) == len(ordered), 'Duplicate machine prefix')
+     # Startup registers them into the engine and effect records the firmware relocates.
+     require(sum(m.kind in ('synth', 'drum', 'sample') for m in ordered) <= ENGINE_COUNT and
+             sum(m.kind == 'effect' for m in ordered) <= EFFECT_COUNT, 'More machines than the firmware registers')
