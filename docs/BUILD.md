@@ -8,14 +8,16 @@ From the root of AUX Modulation, run the following in one shell. Pick an unused 
 aux_repo="$PWD"
 git clone https://github.com/etcetc000/open-xy.git ../open-xy-aux-sdk
 cd ../open-xy-aux-sdk
-git checkout --detach 28dd1a2e36599108c5eecf1a03f3b28601e50b39
+git checkout --detach 5266e9065c01e52441dd2f0ac248068a47638a6a
 git apply "$aux_repo/integration/extension-only-collection.patch"
 git apply "$aux_repo/integration/aux-lfo-service.patch"
 ```
 
 The first patch allows a collection containing extensions alone. The second wires the selected AUX service into that build. The extension ID is `aux_lfo`. The stock OS remains an input even for measuring the extension because the build prepares Duck’s kernel from the owner’s image.
 
-Set `stock_os` below to the path of your original OP-XY 1.2.1 image. Use the pinned SDK’s [toolchain instructions](https://github.com/etcetc000/open-xy/blob/28dd1a2e36599108c5eecf1a03f3b28601e50b39/docs/build.md) for your host. On a supported download host, install the SDK toolchain with `python3 sdk.py toolchain fetch`.
+Run the host checks without a device or firmware image with `python3.12 "$aux_repo/verification/run_checks.py" --sdk "$PWD" --host-only`. The full suite below also checks the stock tables and screen bindings.
+
+Set `stock_os` below to the path of your original OP-XY 1.2.1 image. Use the pinned SDK’s [toolchain instructions](https://github.com/etcetc000/open-xy/blob/5266e9065c01e52441dd2f0ac248068a47638a6a/docs/build.md) for your host. On a supported download host, install the SDK toolchain with `python3 sdk.py toolchain fetch`.
 
 ```sh
 stock_os="/absolute/path/to/stock.os.ldr"
@@ -27,7 +29,7 @@ The checks exercise the four source families, alternate trigger and waveform cho
 
 ## Install with the Open-XY CLI
 
-After a successful build, follow [Install in the pinned Open-XY guide](https://github.com/etcetc000/open-xy/blob/28dd1a2e36599108c5eecf1a03f3b28601e50b39/docs/build.md#5-install) for the USB setup and the device-side installation. From the same SDK checkout, `python3 sdk.py device push ../aux-modulation-build/candidate` stages the candidate on the connected XY. Complete installation on the XY as described in that guide.
+After a successful build, follow [Install in the pinned Open-XY guide](https://github.com/etcetc000/open-xy/blob/5266e9065c01e52441dd2f0ac248068a47638a6a/docs/build.md#5-install) for the USB setup and the device-side installation. From the same SDK checkout, `python3 sdk.py device push ../aux-modulation-build/candidate` stages the candidate on the connected XY. Complete installation on the XY as described in that guide.
 
 ## Packaging
 

@@ -2,6 +2,10 @@
 
 Give FX I and FX II their own modulation sources. Duck a reverb tail from a kick, tip the XY to move a delay parameter, or run different LFOs on the two sends. With Morph installed on the CV track, its movement can follow a third independent source. Each track and pattern remembers its choice.
 
+## Staging review
+
+The `1.0.1-rc.1` candidate targets Open-XY SDK 1.35 at `5266e906`. See [the build guide](docs/BUILD.md) for the candidate. The installation instructions below describe the previous public release.
+
 ## Install
 
 AUX Modulation can be built and installed with the Open-XY SDK alone. It targets OP-XY OS 1.2.1 and Open-XY 0.0.7 (SDK API 1.16).
@@ -10,7 +14,7 @@ AUX Modulation can be built and installed with the Open-XY SDK alone. It targets
 
 **Using TE Builder:** version 0.5.8 supports this standalone extension and manages those inputs for you.
 
-- **GitHub** — copy this repository’s HTTPS clone URL into **File → Import Git Repository…**. TE Builder follows the default branch and reads the extension manifest at the repository root.
+- **GitHub** — copy this repository’s HTTPS clone URL into **File → Import Git Repository…**. TE Builder follows the default branch and reads the extension manifest at the repository root. Use the versioned ZIP to reproduce the public release.
 - **ZIP** — use **File → Import Machine or Extension ZIP…** and select [AUX-Modulation-1.0.0.zip](release/AUX-Modulation-1.0.0.zip) intact.
 
 In **Available**, select **AUX modulation 1.0.0**, queue it, review the build and stage it on your XY. For an FX-only setup you can build the extension on its own. To use Morph as well, select the regular **Morph 1.3.1-dev-gui2d22**. When upgrading from the prototype named **Morph-gui2d22 · AUX LFO A1**, switch Morph to the regular edition first. A1 and this extension claim the same firmware hook.

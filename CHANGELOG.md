@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1-rc.1
+
+Review build for Open-XY staging at `5266e906` (SDK 1.35). Native verification on stock OS 1.2.1 is pending.
+
 ## 1.0.0
 
 First public release. Promotes the hardware-tested 0.3.0-a3 implementation. The extension ID, native source, SDK patches and saved mode numbers match A3.

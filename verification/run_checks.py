@@ -9,10 +9,12 @@ import tempfile
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sdk",required=True,type=Path,help="patched Open-XY 0.0.7 SDK")
-    parser.add_argument("--stock",required=True,type=Path,help="local stock OS 1.2.1 image")
+    mode=parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--host-only",action="store_true",help="run checks that need no firmware image")
+    mode.add_argument("--stock",type=Path,help="local stock OS 1.2.1 image")
     args=parser.parse_args()
     sdk=args.sdk.resolve()
-    stock=args.stock.resolve()
+    stock=args.stock.resolve() if args.stock else None
     tests=Path(__file__).resolve().parent
     with tempfile.TemporaryDirectory() as work:
         folder=Path(work)
@@ -30,6 +32,8 @@ def main():
                                     ("stock-ui","test_duck_ui.py",["--sdk",sdk,"--stock",stock]),
                                     ("stock-ui","check_labels.py",["--sdk",sdk]),
                                     ("stock-ui","check_screen_bindings.py",["--sdk",sdk,"--stock",stock])):
+            if stock is None and (check not in ("run.py","check_labels.py")):
+                continue
             subprocess.run([sys.executable,"-B",tests/module/check,*params],check=True)
 
 if __name__=="__main__":

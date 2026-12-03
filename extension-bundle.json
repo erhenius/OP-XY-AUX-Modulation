@@ -2,9 +2,9 @@
   "schema": 1,
   "id": "aux_lfo",
   "name": "AUX modulation",
-  "version": "1.0.0",
-  "sdk": "1.16",
-  "sdkCommit": "28dd1a2e36599108c5eecf1a03f3b28601e50b39",
+  "version": "1.0.1-rc.1",
+  "sdk": "1.35",
+  "sdkCommit": "5266e9065c01e52441dd2f0ac248068a47638a6a",
   "extension": "extension/aux_lfo",
   "measurementRequiresStock": true,
   "claims": [
@@ -14,11 +14,11 @@
   "patches": [
     {
       "path": "integration/extension-only-collection.patch",
-      "sha256": "c8c09e189ffb04b8c93fa7fd7207ebb61eebaf0883849881bbae26ff4d5cdee9"
+      "sha256": "2554fed3153411446d8e7c0d197d142e631925e39e88556b5466d42b3c33e796"
     },
     {
       "path": "integration/aux-lfo-service.patch",
-      "sha256": "b48fc94f4dec0f819aed75cfb762eac2e5c855a0a4277c6c3c68bcf7a13ad81d"
+      "sha256": "17ae8daee240b5a85952618e83425585e73b081e13de6fd4669884c6ac478c67"
     }
   ],
   "repository": "https://github.com/erhenius/OP-XY-AUX-Modulation"
