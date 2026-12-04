@@ -4,7 +4,7 @@ Give FX I and FX II their own modulation sources. Duck a reverb tail from a kick
 
 ## Staging review
 
-The `1.0.1-rc.1` candidate targets Open-XY SDK 1.35 at `5266e906`. See [the build guide](docs/BUILD.md) for the candidate. The installation instructions below describe the previous public release.
+The `1.0.1-rc.2` candidate targets Open-XY SDK 1.38 at `487db4cc`. See [the build guide](docs/BUILD.md) for the candidate. The installation instructions below describe the previous public release.
 
 ## Install
 

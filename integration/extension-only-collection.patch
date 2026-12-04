@@ -1,5 +1,5 @@
 diff --git a/tests/test_extensions.py b/tests/test_extensions.py
-index 9bb5a4af..dc428576 100644
+index 9bb5a4afd7b1ca660f504086e3da614e549b54c3..6067db906e6e51fa827d002b3c527dcc03d43658 100644
 --- a/tests/test_extensions.py
 +++ b/tests/test_extensions.py
 @@ -10,7 +10,7 @@ import shutil
@@ -27,8 +27,21 @@ index 9bb5a4af..dc428576 100644
      def test_an_extension_cannot_read_the_device_identity(self):
          with Folder() as folder:
              source = folder.root / 'extension.cpp'
+@@ -182,8 +191,11 @@ class Extensions(unittest.TestCase):
+             listing.write_text(json.dumps({'schema': 1, 'machines': [], 'extensions': [{'path': str(PROBE)}]}))
+             self.assertEqual(read_collection(listing), [{'extension': str(PROBE.resolve())}])
+             self.assertEqual(read_collection(None, (), [PROBE]), [{'extension': str(PROBE.resolve())}])
++            profile, machines, _ = native.configuration(read_collection(listing))
+         probe = extensions.extension_at(PROBE)
+-        machines = native.Collection([], [probe])
++        self.assertEqual(list(machines), [])
++        self.assertEqual(machines.extensions, (probe,))
++        self.assertIn('extensions', native.selected_services(profile, machines))
+         sources = native.provenance(machines)
+         self.assertIn('profiles/extensions.json', sources)
+         self.assertIn('extension:probe/extension.cpp', sources)
 diff --git a/tests/test_machines.py b/tests/test_machines.py
-index 205c494d..f6ba7a60 100644
+index 205c494d71249fb36454bc539ff97ea2dcc24e4a..f6ba7a6039e5441c6dafd4a42a06b6a2f29f4986 100644
 --- a/tests/test_machines.py
 +++ b/tests/test_machines.py
 @@ -247,6 +247,11 @@ class Identity(unittest.TestCase):
@@ -44,10 +57,10 @@ index 205c494d..f6ba7a60 100644
          # Fixed numbers belong to their own machines, so two may never share one.
          clash = dict(machines.FIXED_NUMBERS, copy=dict(engine=34, page=2))
 diff --git a/tooling/machines.py b/tooling/machines.py
-index d72a7625..cbf77f9b 100644
+index 697f16f769258e9175875d0947b929d5c4658046..35bc2578b1809eb1f76efc1020d0fee08162858a 100644
 --- a/tooling/machines.py
 +++ b/tooling/machines.py
-@@ -1119,11 +1119,11 @@ COLLECTION_INPUTS = ('hot_code',)
+@@ -1221,11 +1221,11 @@ COLLECTION_INPUTS = ('hot_code',)
  def collection(entries=None, layout=None):
      """Machines in firmware order, with their numbers in the layout: the order sets
      startup, catalog and link layout, never numbers. Entries come from read_collection."""
@@ -64,54 +77,8 @@ index d72a7625..cbf77f9b 100644
      identities = [m.id for m in machines]
      require(len(set(identities)) == len(identities), 'Collection needs distinct machines')
      machines, _numbers = assign_numbers(machines, layout)
-diff --git a/tooling/native.py b/tooling/native.py
-index 54ab398d..3ce208ba 100644
---- a/tooling/native.py
-+++ b/tooling/native.py
-@@ -787,6 +787,23 @@ def memory_by_owner(directory, machines, profile=None, runtime_members=()):
-     return usage
- 
- 
-+def extension_memory(directory, machines, profile):
-+    """Exclusive extension allocations contained in the existing SDK total, before alignment."""
-+    amounts = {e.id: dict(initialized_bytes=0, state_bytes=0) for e in extensions_of(machines)}
-+    private_services = profile.get('extension_private_services', {})
-+    for name, machine, step in plan(machines, profile):
-+        if machine is not None:
-+            continue
-+        owner = step.removeprefix('extension:') if step.startswith('extension:') else private_services.get(UNIT_SERVICES.get(step))
-+        if owner is None:
-+            continue
-+        require(owner in amounts, 'Unselected extension owns ' + name)
-+        data, state = object_memory(read(Path(directory) / name))
-+        amounts[owner]['initialized_bytes'] += data
-+        amounts[owner]['state_bytes'] += state
-+    return amounts
-+
-+
- def memory_summary(usage, total, limit):
-     shares = sorted(((owner, sum(share.values())) for owner, share in usage.items()), key=lambda item: -item[1])
-     padding = total - sum(size for _owner, size in shares)
-@@ -1356,6 +1373,7 @@ def compile_collection(directory, toolchain, compiler, profile, machines, defini
-                   cxx_flags=[*CXX_FLAGS, *defines], profiling=profiling, benchmark_cases=benchmark.cases(linked, sweep),
-                   **({'benchmark_sweep': True} if sweep else {}),
-                   sizes=sizes, memory=usage, module_bytes=module_bytes(profile), audio_stack_bytes=stack,
-+                  **({'extension_memory': extension_memory(directory, linked, profile)} if extensions_of(linked) else {}),
-                   reserved_bytes=profile['reserved_bytes'],
-                   module_sha256=sha(module), elf_sha256=sha(read(directory / 'module.elf')), hooks=hooks,
-                   objects=object_owners(linked, profile, runtime_members), patches=patch_profile['patches'],
-@@ -2415,7 +2433,8 @@ def build(out, toolchain, compiler, stock_os, stock_content, entries=None, layou
-     require(sha(stock) == profile['stock_sha256'], 'Stock OS hash mismatch')
-     catalog = read(Path(stock_content) / 'op1_factory.json')
-     require(sha(catalog) == profile['stock_catalog_sha256'], 'Stock catalog hash mismatch')
--    output = fresh_output(out, overwrite, [toolchain, compiler, stock_os, stock_content, *(m.root for m in machines)])
-+    output = fresh_output(out, overwrite, [toolchain, compiler, stock_os, stock_content, *(m.root for m in machines),
-+                                                            *(e.root for e in extensions_of(machines))])
-     analysis = output / 'analysis'
-     analysis.mkdir()
-     version = startup_label.release_version()
 diff --git a/tooling/records.py b/tooling/records.py
-index 38e74135..b6139703 100644
+index 38e74135e036d9b04bc4a705e127816cf5d46844..b61397036c0ffe6493aad8ab0198e29a38c0b322 100644
 --- a/tooling/records.py
 +++ b/tooling/records.py
 @@ -137,7 +137,8 @@ def assembly(machines):
