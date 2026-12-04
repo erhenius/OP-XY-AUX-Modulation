@@ -14,7 +14,10 @@ opxy::u32 sdk_control_kept_write(void*) __asm__("sdk_control_kept_write");
 void sdk_control_kept_load(const char*) __asm__("sdk_control_kept_load");
 opxy::u32 sdk_project_clear(opxy::u32,opxy::u32,opxy::u32) __asm__("sdk_project_clear");
 }
-const opxy::platform::CompanionMachine sdk_companion_machines[] = {{nullptr,nullptr,nullptr,false}};
+static const opxy::platform::CompanionMachine companions[] = {{nullptr,nullptr,nullptr,false}};
+
+const opxy::platform::CompanionMachine* sdk_companion_machines = companions;
+extern "C" void sdk_machine_tables() {}
 
 namespace {
 const u32 project_address = 0x90000000u;
@@ -145,7 +148,7 @@ void choose(u32 track, u32 prior, u32 mode) {
     const u32 k1 = 10;
     if (mode == aux_lfo::Mic || mode == aux_lfo::Gyro) {
         turn_event[1] = mode == aux_lfo::Mic ? 1 : -1;
-        check(sdk_aux_lfo_turn(kAuxController, 0, turn_address) == 1, "Element K1 rotates source");
+        check(sdk_aux_machine_turn(kAuxController, 0, turn_address) == 1, "Element K1 rotates source");
     }
     for (u32 n = 0; editable_modulation(track) != mode && n < 4; ++n)
         check(sdk_aux_key(kAuxController,&k1) == 2, "Duck type or Value shape changes on K1 click");
@@ -164,16 +167,17 @@ void tag_is(u32 track,u32 mode) {
 }
 
 extern "C" {
-const ControlMachine sdk_control_machines[] = {
+static const ControlMachine controls[] = {
     {reinterpret_cast<const char*>(40), ready, reset_control, control_callback, "other", 0, nullptr, nullptr,
      true, 1u << 11, reinterpret_cast<const char*>(120), {1,2,3,4}, true},
     {reinterpret_cast<const char*>(41), ready, reset_control, control_callback, "morphcapture", 0, nullptr, nullptr,
      true, 1u << 11, reinterpret_cast<const char*>(121), {1,2,3,4}, true}
 };
+const ControlMachine* sdk_control_machines = controls;
 #ifdef QA_STANDALONE
-const u32 sdk_control_machine_count = 0;
+u32 sdk_control_machine_count = 0;
 #else
-const u32 sdk_control_machine_count = 2;
+u32 sdk_control_machine_count = 2;
 #endif
 bool (*sdk_control_turn)(u32,u32,const i32*);
 u32 sdk_benchmark_cycles() __asm__("sdk_benchmark_cycles");
@@ -182,8 +186,8 @@ u32 sdk_companion_reserved;
 
 u32 (*sdk_aux_engine)(u32);
 bool (*sdk_aux_owns_page)(u32);
-const SynthControls sdk_synth_controls[] = {{}};
-const u32 sdk_synth_control_count=0;
+const SynthControls* sdk_synth_controls = nullptr;
+u32 sdk_synth_control_count=0;
 u32 sdk_effect_turn(u32,u32,u32,u32) { return 1; }
 }
 
