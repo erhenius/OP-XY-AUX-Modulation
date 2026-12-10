@@ -2,15 +2,17 @@
 
 Give FX I and FX II their own modulation sources. Duck a reverb tail from a kick, tip the XY to move a delay parameter, or run different LFOs on the two sends. With Morph installed on the CV track, its movement can follow a third independent source. Each track and pattern remembers its choice.
 
+**SDK 1.42 collection build.** The Open-XY 0.0.8 collection for OP-XY OS 1.2.1 includes the `aux_lfo` extension. A fresh build reproduced the baseline firmware digest. For a standalone build, use this repository’s documented SDK requirements. [Collection build and verification](https://github.com/erhenius/OP-XY-Mic-Trigger/blob/c6eddfa88a5ca1095d13f3c20a773ff55aa68e36/docs/BUILDING.md#sdk-142-collection-build)
+
 ## Staging review
 
-The `1.0.1-rc.2` candidate targets Open-XY SDK 1.38 at `487db4cc`. See [the build guide](docs/BUILD.md) for the candidate. The installation instructions below describe the previous public release.
+The `1.0.1-rc.3` candidate targets Open-XY SDK 1.43 at `1059d7ae`. Build the candidate ZIP locally from this branch. See [the build guide](docs/BUILD.md) for the candidate. The installation instructions below describe the previous public release.
 
 ## Install
 
 AUX Modulation can be built and installed with the Open-XY SDK alone. It targets OP-XY OS 1.2.1 and Open-XY 0.0.7 (SDK API 1.16).
 
-**Using the Open-XY CLI:** follow the [build and install instructions](docs/BUILD.md). The repository includes both SDK patches and the extension source. Supply your stock OS image and the SDK’s supported Blackfin toolchain.
+**Using the Open-XY CLI:** follow the [build and install instructions](docs/BUILD.md). The repository includes the SDK integration patch and the extension source. Supply your stock OS image and the SDK’s supported Blackfin toolchain.
 
 **Using TE Builder:** version 0.5.8 supports this standalone extension and manages those inputs for you.
 
@@ -35,6 +37,6 @@ On FX I, FX II or the Morph track, hold **Shift** and press **M4** to choose a t
 
 ## Build and verification
 
-The repository contains the extension, both required SDK patches and host checks. The public release carries the hardware-tested A3 implementation and keeps its saved source IDs. See [building from source](docs/BUILD.md) for the pinned checkout, tests and release packaging.
+The repository contains the extension, the required SDK integration patch and host checks. The public release carries the hardware-tested A3 implementation and keeps its saved source IDs. See [building from source](docs/BUILD.md) for the pinned checkout, tests and release packaging.
 
 The extension source uses [GPL version 3](LICENSE), following the Morph and Septet releases. The [Open-XY license](LICENSES/OPEN-XY-LICENSE) accompanies the SDK-derived portions. The build reads stock code and artwork from the owner’s installation.

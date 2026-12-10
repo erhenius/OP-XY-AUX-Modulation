@@ -886,10 +886,10 @@ index 3b8ebc19..2df85726 100644
      if (track >= kTracks) { track_before = kAllTracks; return; }
      const u32 page = word(kInstrumentPage);
 diff --git a/sdk/platform/opxy-1.2.1/track_control.cpp b/sdk/platform/opxy-1.2.1/track_control.cpp
-index 1178e20d..2b3dd40d 100644
+index 12c29d48..dc4bc521 100644
 --- a/sdk/platform/opxy-1.2.1/track_control.cpp
 +++ b/sdk/platform/opxy-1.2.1/track_control.cpp
-@@ -478,6 +478,9 @@ extern "C" void sdk_gui_tick() {
+@@ -499,6 +499,9 @@ extern "C" void sdk_gui_tick() {
                  for (u32 p = 0; p < control::track_parameters; ++p) input.values[u][p] = live(u, p);
              for (u32 u = 0; u < control::all_tracks; ++u) {
                  i32& last = input.values[u][control::track_parameters - 1];
@@ -1003,26 +1003,26 @@ index 00000000..15ba8fcf
 +            with self.assertRaises(ValueError):
 +                review(image)
 diff --git a/tests/test_pipeline.py b/tests/test_pipeline.py
-index 7b584db4..2d0c19d5 100644
+index a3fa1b03..62fa177e 100644
 --- a/tests/test_pipeline.py
 +++ b/tests/test_pipeline.py
-@@ -110,7 +110,7 @@ class Services(unittest.TestCase):
+@@ -111,7 +111,7 @@ class Services(unittest.TestCase):
          self.assertIn('sample_kernel', native.SDK_UNITS)
          self.assertNotIn('sample_kernel', units)
          self.assertEqual(steps(machines), [u for u in units if native.UNIT_SERVICES.get(u) not in
 -                                          ('checkpoint', 'checkpoint_control', 'control', 'aux', 'players', 'master_filter', 'aux_menu', 'motion_runtime', 'input_monitor', 'input_audio', 'input_overlay', 'live_input', 'mixer', 'drum_sends', 'track_stage', 'drum_locks',
 +                                          ('checkpoint', 'checkpoint_control', 'control', 'aux', 'aux_lfo', 'players', 'master_filter', 'aux_menu', 'motion_runtime', 'input_monitor', 'input_audio', 'input_overlay', 'live_input', 'mixer', 'drum_sends', 'track_stage', 'drum_locks',
                                             'drumline', 'synth_shift', 'played_pad', 'idle', 'block_trims',
-                                            'output_slack', 'kit_controls', 'amp_envelope', 'device_identity',
-                                            'telemetry', 'sample_studio', 'master_bus', 'track_instrument', 'player_lifecycle', 'rom_float', 'l2_loader', 'fast_memory')])
-@@ -134,10 +134,18 @@ class Services(unittest.TestCase):
+                                            'output_slack', 'late_blocks', 'aux_brain', 'kit_controls', 'amp_envelope', 'device_identity',
+                                            'telemetry', 'sample_studio', 'master_bus', 'track_instrument', 'player_lifecycle', 'player_buttons', 'player_project', 'rom_float', 'l2_loader', 'fast_memory')])
+@@ -135,10 +135,18 @@ class Services(unittest.TestCase):
          self.assertNotIn('drumline_page', native.service_users(machines))
          self.assertIn('drumline_page', native.service_users(paged))
          self.assertEqual(steps(paged), [u for u in units if native.UNIT_SERVICES.get(u) not in
 -                                        ('checkpoint', 'checkpoint_control', 'control', 'aux', 'players', 'master_filter', 'aux_menu', 'motion_runtime', 'input_monitor', 'input_audio', 'input_overlay', 'live_input', 'track_stage', 'synth_shift', 'played_pad',
 +                                        ('checkpoint', 'checkpoint_control', 'control', 'aux', 'aux_lfo', 'players', 'master_filter', 'aux_menu', 'motion_runtime', 'input_monitor', 'input_audio', 'input_overlay', 'live_input', 'track_stage', 'synth_shift', 'played_pad',
-                                          'idle', 'block_trims', 'output_slack', 'kit_controls', 'amp_envelope',
-                                          'device_identity', 'telemetry', 'sample_studio', 'master_bus', 'track_instrument', 'player_lifecycle', 'rom_float', 'l2_loader', 'fast_memory')])
+                                          'idle', 'block_trims', 'output_slack', 'late_blocks', 'aux_brain', 'kit_controls', 'amp_envelope',
+                                          'device_identity', 'telemetry', 'sample_studio', 'master_bus', 'track_instrument', 'player_lifecycle', 'player_buttons', 'player_project', 'rom_float', 'l2_loader', 'fast_memory')])
          self.assertEqual(native.subset(paged, paged[:1]).extensions, (page,))
 +        from tooling.aux_lfo_profile import configure
 +        configure(profile)
@@ -1165,20 +1165,20 @@ index 00000000..42d52dd9
 +        return match[0].replace('ILLEGAL', 'BLACKFIN_PLUS_STOCK') if begin <= int(match[1], 16) < begin + size else match[0]
 +    return re.sub(r'^\s*([0-9a-f]+):[^\n]*\bILLEGAL\b[^\n]*', label, disassembly, flags=re.MULTILINE)
 diff --git a/tooling/native.py b/tooling/native.py
-index 3b39eeac..f65f41d5 100644
+index d5960155..cd83a712 100644
 --- a/tooling/native.py
 +++ b/tooling/native.py
-@@ -267,6 +267,9 @@ def configuration(entries=None, layout=None, memory=STANDARD):
-     machines = Collection(collection(entries, layout), extensions.check_collection(
+@@ -287,6 +287,9 @@ def configuration(entries=None, layout=None, memory=STANDARD, late=False):
          [extensions.extension_at(e['extension']) for e in entries or () if 'extension' in e]),
-         {key: e[key] for e in entries or () for key in COLLECTION_INPUTS if key in e})
+         {**{key: e[key] for e in entries or () for key in COLLECTION_INPUTS if key in e},
+          **({LATE_BLOCKS: True} if late else {})})
 +    if any(e.id == 'aux_lfo' for e in machines.extensions):
 +        from .aux_lfo_profile import configure
 +        configure(profile)
      extensions.check_coverage(profile, machines.extensions)
      # The deprecated idle's send hook (send_fx.cpp) reads stock data fast_memory moves at its stock addresses.
      require(not {'idle', data_moves.SERVICE} <= {c for e in machines.extensions for c in e.capabilities},
-@@ -635,6 +638,9 @@ UNIT_SERVICES = dict.fromkeys(('sample_machines', 'sample_hooks', 'sample_callba
+@@ -755,6 +758,9 @@ UNIT_SERVICES = dict.fromkeys(('sample_machines', 'sample_hooks', 'sample_callba
                                 'sample_progress_stock', 'pad_assignment', 'pad_assignment_stock', 'drum_page',
                                 'drum_controls_stock', 'sample_slice_clock', 'drum_display_stock', 'sample_overview', 'sample_overview_stock'), 'samples')
  UNIT_SERVICES.update(dict.fromkeys(('players', 'player_hooks'), 'players'))
@@ -1188,24 +1188,24 @@ index 3b39eeac..f65f41d5 100644
  UNIT_SERVICES['keyboard_octaves'] = 'octaves'
  # The l2_loader capability's run-time loader, its request, benchmark-status and background-tick hooks
  # (tooling/l2_loader.py).
-@@ -778,6 +784,7 @@ def service_users(machines):
+@@ -912,6 +918,7 @@ def service_users(machines):
              [rom_float.KEY for m in rom_float.users(machines)] +
              (['master_filter'] if any(e.master_processor is not None for e in extensions_of(machines)) else []) +
              (['drumline_page'] if any(e.drumline_page is not None for e in extensions_of(machines)) else []) +
 +            (['trackControl', 'auxTrack', 'aux_lfo'] if any(e.id == 'aux_lfo' for e in extensions_of(machines)) else []) +
              (['sampleStudio'] if studio else []) +
-             [c for e in extensions_of(machines) for c in extensions.active_capabilities(e)])
- 
-@@ -1249,7 +1256,7 @@ def adapter_source(folder, m, step, sweep, services, memory=voice_heap.STANDARD)
+             [c for e in extensions_of(machines) for c in extensions.active_capabilities(e)] +
+             ([LATE_BLOCKS_USER] if collection_inputs(machines).get(LATE_BLOCKS) else []))
+@@ -1410,7 +1417,7 @@ def adapter_source(folder, m, step, sweep, services, memory=voice_heap.STANDARD)
  
  
  def compile_collection(directory, toolchain, compiler, profile, machines, definitions, version, profiling=True,
--                       sweep=False):
-+                       sweep=False, *, aux_lfo_stock=None):
+-                       sweep=False, mix=False):
++                       sweep=False, mix=False, *, aux_lfo_stock=None):
      """Compile every machine and link those that fit (linked_machines), labelled with the
-     release version; return the module bytes, report and patched profile."""
-     require(type(profiling) is bool and type(sweep) is bool, 'Profiling and sweep must be booleans')
-@@ -1319,6 +1326,12 @@ def compile_collection(directory, toolchain, compiler, profile, machines, defini
+     release version; return the module bytes, report and patched profile. With `mix` the
+     diagnostic runner ends with the mixed workload (tooling/benchmark.py mix_unit); without
+@@ -1486,6 +1493,12 @@ def compile_collection(directory, toolchain, compiler, profile, machines, defini
          folder = obj.parent
          folder.mkdir(parents=True, exist_ok=True)
          if m is None:
@@ -1218,7 +1218,7 @@ index 3b39eeac..f65f41d5 100644
              source = sdk_unit if input_features else plain_sdk_unit
              return build_sdk_unit(gcc, tools, source(folder, step), obj, sdk_asm)
          if step.startswith('source:'):
-@@ -1586,14 +1599,18 @@ def sdk_unit_source(machines, defines, headers, services, version, chosen_source
+@@ -1825,14 +1838,18 @@ def sdk_unit_source(machines, defines, headers, services, version, chosen_source
      extension_defines = tuple(defines) + (() if input_features else ('-DOPXY_PLAIN_EXTENSIONS',))
  
      def source(folder, step):
@@ -1239,7 +1239,7 @@ index 3b39eeac..f65f41d5 100644
          if not overlay and step == 'aux_hooks':
              return 'as', TEMPLATES + 'aux_hooks.s', ('--defsym', 'OPXY_STOCK_AUX_MENU=1')
          if step == 'telemetry_protocol':
-@@ -1936,6 +1953,9 @@ def check_module(directory, tools, profile, machines, profiling=True, runtime_me
+@@ -2187,6 +2204,9 @@ def check_module(directory, tools, profile, machines, profiling=True, runtime_me
      execute([tools['objcopy'], '-O', 'binary', elf, directory / 'module.bin'])
      require(read(directory / 'module.bin') == module, 'Independent ELF extraction disagrees')
      disassembly = execute([tools['objdump'], '-h', '-dr', elf])
@@ -1249,25 +1249,27 @@ index 3b39eeac..f65f41d5 100644
      # The startup label thunk uses Blackfin+ absolute CALL/JUMP forms objdump
      # cannot decode; its exact bytes are checked against the stock targets.
      label = symbols[startup_label.SYMBOL]
-@@ -2398,7 +2418,7 @@ def verification(stock, catalog, package, toolchain, compiler, *, require_record
-     with tempfile.TemporaryDirectory(prefix='opxy-verify-') as temporary:
+@@ -2659,7 +2679,8 @@ def verification(stock, catalog, package, toolchain, compiler, *, require_record
          temporary = Path(temporary)
          module, report, patch_profile = compile_collection(temporary, toolchain, compiler, profile, machines,
--                                                           definitions, package_version(package), profiling, sweep)
-+                                                           definitions, package_version(package), profiling, sweep, **({'aux_lfo_stock': stock} if 'aux_lfo' in profile['services'] else {}))
+                                                            definitions, package_version(package), profiling, sweep,
+-                                                           mix)
++                                                           mix,
++                                                           **({'aux_lfo_stock': stock} if 'aux_lfo' in profile['services'] else {}))
          require(report['profiling'] is profiling, 'Compile profiling differs from manifest')
          expected_assets = prepare_assets(catalog, profile, linked_in(machines, report))
          expected_assets['os.ldr'] = assemble(stock, module, patch_profile, profile, len(profile['patches']),
-@@ -2458,7 +2478,7 @@ def build(out, toolchain, compiler, stock_os, stock_content, entries=None, layou
+@@ -2722,7 +2743,8 @@ def build(out, toolchain, compiler, stock_os, stock_content, entries=None, layou
      analysis.mkdir()
      version = startup_label.release_version()
      module, report, patch_profile = compile_collection(analysis, toolchain, compiler, profile, machines,
--                                                       definitions, version, profiling, sweep)
-+                                                       definitions, version, profiling, sweep, **({'aux_lfo_stock': stock} if 'aux_lfo' in profile['services'] else {}))
+-                                                       definitions, version, profiling, sweep, mix)
++                                                       definitions, version, profiling, sweep, mix,
++                                                           **({'aux_lfo_stock': stock} if 'aux_lfo' in profile['services'] else {}))
      prepared = prepare_assets(catalog, profile, linked_in(machines, report))
      prepared['os.ldr'] = assemble(stock, module, patch_profile, profile, len(profile['patches']),
                                    set(report['services']), profiling)
-@@ -2518,8 +2538,8 @@ def main(argv=None, command=None):
+@@ -2784,8 +2806,8 @@ def main(argv=None, command=None):
      else:
          parser.add_argument('--out', type=Path, required=True)
          add_overwrite_argument(parser)
@@ -1277,12 +1279,13 @@ index 3b39eeac..f65f41d5 100644
          parser.add_argument('--stock-content', type=Path, default=STOCK_CONTENT,
                              help="the folder holding op1_factory.json (default: this repository's copy)")
      if command != 'verify':  # a package records its own collection
-@@ -2565,7 +2585,7 @@ def main(argv=None, command=None):
+@@ -2840,7 +2862,8 @@ def main(argv=None, command=None):
              output = fresh_output(args.out, args.overwrite, [*tools, *(m.root for m in machines)])
              _module, report, _patches = compile_collection(output, *tools, profile, machines, definitions,
                                                             startup_label.release_version(), args.profiling == 'on',
--                                                           sweep)
-+                                                           sweep, aux_lfo_stock=read(args.stock_os) if args.stock_os else None)
+-                                                           sweep, mix)
++                                                           sweep, mix,
++                                                           aux_lfo_stock=read(args.stock_os) if args.stock_os else None)
              print(json.dumps(report['sizes'], indent=2))
              print('Memory ' + memory_summary(report['memory'], report['sizes']['allocated_span_bytes'],
                                              report['module_bytes']))

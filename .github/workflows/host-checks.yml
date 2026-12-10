@@ -33,6 +33,7 @@ jobs:
               subprocess.run(['git', 'apply', '--whitespace=nowarn', path], cwd='build/open-xy', check=True)
       - name: Run host verification
         run: |
+          python3.12 tools/package_release.py
           python3.12 tools/package_release.py --check
           python3.12 build/open-xy/sdk.py test --extension extension/aux_lfo
           python3.12 verification/run_checks.py --sdk build/open-xy --host-only
