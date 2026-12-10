@@ -4,6 +4,8 @@ Give FX I and FX II their own modulation sources. Duck a reverb tail from a kick
 
 **SDK 1.42 collection build.** The Open-XY 0.0.8 collection for OP-XY OS 1.2.1 includes the `aux_lfo` extension. A fresh build reproduced the baseline firmware digest. For a standalone build, use this repository’s documented SDK requirements. [Collection build and verification](https://github.com/erhenius/OP-XY-Mic-Trigger/blob/c6eddfa88a5ca1095d13f3c20a773ff55aa68e36/docs/BUILDING.md#sdk-142-collection-build)
 
+The standalone 1.0.1-rc.3 candidate targets SDK 1.43 and passed the modulation and routing host checks. Stock-backed firmware and device verification are pending. [SDK 1.43 changes and checks](https://github.com/erhenius/OP-XY-AUX-Modulation/pull/1)
+
 ## Install
 
 AUX Modulation can be built and installed with the Open-XY SDK alone. It targets OP-XY OS 1.2.1 and Open-XY 0.0.7 (SDK API 1.16).
