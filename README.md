@@ -4,17 +4,21 @@ Give FX I and FX II their own modulation sources. Duck a reverb tail from a kick
 
 **SDK 1.42 collection build.** The Open-XY 0.0.8 collection for OP-XY OS 1.2.1 includes the `aux_lfo` extension. A fresh build reproduced the baseline firmware digest. For a standalone build, use this repository’s documented SDK requirements. [Collection build and verification](https://github.com/erhenius/OP-XY-Mic-Trigger/blob/c6eddfa88a5ca1095d13f3c20a773ff55aa68e36/docs/BUILDING.md#sdk-142-collection-build)
 
+## SDK 1.43 review candidate
+
 The standalone 1.0.1-rc.3 candidate targets SDK 1.43 and passed the modulation and routing host checks. Stock-backed firmware and device verification are pending. [SDK 1.43 changes and checks](https://github.com/erhenius/OP-XY-AUX-Modulation/pull/1)
+
+Build the candidate ZIP from this branch using the [build guide](docs/BUILD.md). The installation steps below cover the previous public release.
 
 ## Install
 
 AUX Modulation can be built and installed with the Open-XY SDK alone. It targets OP-XY OS 1.2.1 and Open-XY 0.0.7 (SDK API 1.16).
 
-**Using the Open-XY CLI:** follow the [build and install instructions](docs/BUILD.md). The repository includes both SDK patches and the extension source. Supply your stock OS image and the SDK’s supported Blackfin toolchain.
+**Using the Open-XY CLI:** follow the [build and install instructions](docs/BUILD.md). The repository includes the SDK integration patch and the extension source. Supply your stock OS image and the SDK’s supported Blackfin toolchain.
 
 **Using TE Builder:** version 0.5.8 supports this standalone extension and manages those inputs for you.
 
-- **GitHub** — copy this repository’s HTTPS clone URL into **File → Import Git Repository…**. TE Builder follows the default branch and reads the extension manifest at the repository root.
+- **GitHub** — copy this repository’s HTTPS clone URL into **File → Import Git Repository…**. TE Builder follows the default branch and reads the extension manifest at the repository root. Use the versioned ZIP to reproduce the public release.
 - **ZIP** — use **File → Import Machine or Extension ZIP…** and select [AUX-Modulation-1.0.0.zip](release/AUX-Modulation-1.0.0.zip) intact.
 
 In **Available**, select **AUX modulation 1.0.0**, queue it, review the build and stage it on your XY. For an FX-only setup you can build the extension on its own. To use Morph as well, select the regular **Morph 1.3.1-dev-gui2d22**. When upgrading from the prototype named **Morph-gui2d22 · AUX LFO A1**, switch Morph to the regular edition first. A1 and this extension claim the same firmware hook.
@@ -35,6 +39,6 @@ On FX I, FX II or the Morph track, hold **Shift** and press **M4** to choose a t
 
 ## Build and verification
 
-The repository contains the extension, both required SDK patches and host checks. The public release carries the hardware-tested A3 implementation and keeps its saved source IDs. See [building from source](docs/BUILD.md) for the pinned checkout, tests and release packaging.
+The repository contains the extension, the required SDK integration patch and host checks. The public release carries the hardware-tested A3 implementation and keeps its saved source IDs. See [building from source](docs/BUILD.md) for the pinned checkout, tests and release packaging.
 
 The extension source uses [GPL version 3](LICENSE), following the Morph and Septet releases. The [Open-XY license](LICENSES/OPEN-XY-LICENSE) accompanies the SDK-derived portions. The build reads stock code and artwork from the owner’s installation.

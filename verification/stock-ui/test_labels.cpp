@@ -4,6 +4,7 @@
 #include "aux_lfo_common.hpp"
 #include <cstring>
 static u32 screen_mode, aux_names;
+extern "C" u32 sdk_aux_lfo_screen_mode(u32 track) __asm__("sdk_aux_lfo_screen_mode");
 extern "C" u32 sdk_aux_lfo_screen_mode(u32 track) {
     require(track == expected_track);
     return screen_mode;
