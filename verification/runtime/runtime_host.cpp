@@ -180,6 +180,7 @@ u32 sdk_control_machine_count = 0;
 u32 sdk_control_machine_count = 2;
 #endif
 bool (*sdk_control_turn)(u32,u32,const i32*);
+void (*sdk_control_activity)(u32,u32,u32,bool);
 u32 sdk_benchmark_cycles() __asm__("sdk_benchmark_cycles");
 u32 sdk_benchmark_cycles() { return 555; }
 u32 sdk_companion_reserved;

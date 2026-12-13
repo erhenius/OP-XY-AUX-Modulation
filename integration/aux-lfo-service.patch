@@ -1,6 +1,6 @@
 diff --git a/sdk/platform/opxy-1.2.1/aux_lfo_common.hpp b/sdk/platform/opxy-1.2.1/aux_lfo_common.hpp
 new file mode 100644
-index 00000000..c27d1eef
+index 0000000000000000000000000000000000000000..c27d1eef3b4201c7651478f5c9bded48a0ce2ec1
 --- /dev/null
 +++ b/sdk/platform/opxy-1.2.1/aux_lfo_common.hpp
 @@ -0,0 +1,18 @@
@@ -24,7 +24,7 @@ index 00000000..c27d1eef
 +}
 diff --git a/sdk/platform/opxy-1.2.1/aux_lfo_display.hpp b/sdk/platform/opxy-1.2.1/aux_lfo_display.hpp
 new file mode 100644
-index 00000000..38d65793
+index 0000000000000000000000000000000000000000..38d65793219c216e9c2c4147a2d0675b44cffc5c
 --- /dev/null
 +++ b/sdk/platform/opxy-1.2.1/aux_lfo_display.hpp
 @@ -0,0 +1,45 @@
@@ -75,7 +75,7 @@ index 00000000..38d65793
 +}
 diff --git a/sdk/platform/opxy-1.2.1/aux_lfo_duck.hpp b/sdk/platform/opxy-1.2.1/aux_lfo_duck.hpp
 new file mode 100644
-index 00000000..bf3088a6
+index 0000000000000000000000000000000000000000..bf3088a680f50a187241676031df9353c953354b
 --- /dev/null
 +++ b/sdk/platform/opxy-1.2.1/aux_lfo_duck.hpp
 @@ -0,0 +1,60 @@
@@ -141,7 +141,7 @@ index 00000000..bf3088a6
 +}
 diff --git a/sdk/platform/opxy-1.2.1/aux_lfo_element.cpp b/sdk/platform/opxy-1.2.1/aux_lfo_element.cpp
 new file mode 100644
-index 00000000..3dba9f5e
+index 0000000000000000000000000000000000000000..3dba9f5e8068f290d0750795764858b100ed1b02
 --- /dev/null
 +++ b/sdk/platform/opxy-1.2.1/aux_lfo_element.cpp
 @@ -0,0 +1,40 @@
@@ -187,7 +187,7 @@ index 00000000..3dba9f5e
 +}
 diff --git a/sdk/platform/opxy-1.2.1/aux_lfo_hooks.s b/sdk/platform/opxy-1.2.1/aux_lfo_hooks.s
 new file mode 100644
-index 00000000..3ff30f9f
+index 0000000000000000000000000000000000000000..3ff30f9f8a76c0fedcbb0a89c383616e80a5e5b5
 --- /dev/null
 +++ b/sdk/platform/opxy-1.2.1/aux_lfo_hooks.s
 @@ -0,0 +1,54 @@
@@ -247,7 +247,7 @@ index 00000000..3ff30f9f
 +.size sdk_aux_lfo_shift_m4_hook, .-sdk_aux_lfo_shift_m4_hook
 diff --git a/sdk/platform/opxy-1.2.1/aux_lfo_runtime.cpp b/sdk/platform/opxy-1.2.1/aux_lfo_runtime.cpp
 new file mode 100644
-index 00000000..bdb2aa43
+index 0000000000000000000000000000000000000000..bdb2aa4396127689ea2d95415f0bf4dbc708c872
 --- /dev/null
 +++ b/sdk/platform/opxy-1.2.1/aux_lfo_runtime.cpp
 @@ -0,0 +1,40 @@
@@ -293,7 +293,7 @@ index 00000000..bdb2aa43
 +}
 diff --git a/sdk/platform/opxy-1.2.1/aux_lfo_ui.inc b/sdk/platform/opxy-1.2.1/aux_lfo_ui.inc
 new file mode 100644
-index 00000000..94740abb
+index 0000000000000000000000000000000000000000..94740abbaa6f3b474839e119dc77c1b48f8aedee
 --- /dev/null
 +++ b/sdk/platform/opxy-1.2.1/aux_lfo_ui.inc
 @@ -0,0 +1,111 @@
@@ -409,7 +409,7 @@ index 00000000..94740abb
 +    }
 +}
 diff --git a/sdk/platform/opxy-1.2.1/aux_tracks.cpp b/sdk/platform/opxy-1.2.1/aux_tracks.cpp
-index 1e6572ea..d35d1df2 100644
+index 1e6572ead4da3e89d1af656b950764a59df99f09..d35d1df260c362ca86408d08b50beba7a1f0f91f 100644
 --- a/sdk/platform/opxy-1.2.1/aux_tracks.cpp
 +++ b/sdk/platform/opxy-1.2.1/aux_tracks.cpp
 @@ -86,6 +86,10 @@ void sdk_cv_gate_on(opxy::u32, opxy::u32, opxy::u32) __asm__("sdk_cv_gate_on");
@@ -569,7 +569,7 @@ index 1e6572ea..d35d1df2 100644
 +#endif
 diff --git a/sdk/platform/opxy-1.2.1/aux_value_random.hpp b/sdk/platform/opxy-1.2.1/aux_value_random.hpp
 new file mode 100644
-index 00000000..7c0c194e
+index 0000000000000000000000000000000000000000..7c0c194e10c18de54b3cf6db327a15cf9197e524
 --- /dev/null
 +++ b/sdk/platform/opxy-1.2.1/aux_value_random.hpp
 @@ -0,0 +1,77 @@
@@ -652,7 +652,7 @@ index 00000000..7c0c194e
 +}  // namespace aux_lfo
 diff --git a/sdk/platform/opxy-1.2.1/aux_value_random_stock.hpp b/sdk/platform/opxy-1.2.1/aux_value_random_stock.hpp
 new file mode 100644
-index 00000000..f1613c32
+index 0000000000000000000000000000000000000000..f1613c32d2564a395c68d0c69bbf5eb122e34a0d
 --- /dev/null
 +++ b/sdk/platform/opxy-1.2.1/aux_value_random_stock.hpp
 @@ -0,0 +1,23 @@
@@ -681,7 +681,7 @@ index 00000000..f1613c32
 +}  // namespace aux_lfo
 diff --git a/sdk/platform/opxy-1.2.1/element.hpp b/sdk/platform/opxy-1.2.1/element.hpp
 new file mode 100644
-index 00000000..e2d5c59b
+index 0000000000000000000000000000000000000000..e2d5c59ba22af8474d27f0d012f67ba7dcc49e67
 --- /dev/null
 +++ b/sdk/platform/opxy-1.2.1/element.hpp
 @@ -0,0 +1,63 @@
@@ -750,7 +750,7 @@ index 00000000..e2d5c59b
 +} // namespace aux_lfo
 diff --git a/sdk/platform/opxy-1.2.1/element_stock.hpp b/sdk/platform/opxy-1.2.1/element_stock.hpp
 new file mode 100644
-index 00000000..81af57a0
+index 0000000000000000000000000000000000000000..81af57a09b6394ce2131f856c9d0dbb3fb74bd37
 --- /dev/null
 +++ b/sdk/platform/opxy-1.2.1/element_stock.hpp
 @@ -0,0 +1,20 @@
@@ -775,7 +775,7 @@ index 00000000..81af57a0
 +
 +extern "C" opxy::u32 aux_lfo_mic_input_lane() __asm__("aux_lfo_mic_input_lane");
 diff --git a/sdk/platform/opxy-1.2.1/lfo.cpp b/sdk/platform/opxy-1.2.1/lfo.cpp
-index eba967cd..750b0bb7 100644
+index eba967cd08a9a9f78487a277d841a67d80ecfde9..750b0bb70fd111c6631a31f8f0afe1faefd39b2e 100644
 --- a/sdk/platform/opxy-1.2.1/lfo.cpp
 +++ b/sdk/platform/opxy-1.2.1/lfo.cpp
 @@ -1,4 +1,8 @@
@@ -808,7 +808,7 @@ index eba967cd..750b0bb7 100644
          const u32 track = lfo::selected_track();
          const u32 count = track < 8 ? extended(lfo::gui_engine(track)) : 0;
 diff --git a/sdk/platform/opxy-1.2.1/lfo.hpp b/sdk/platform/opxy-1.2.1/lfo.hpp
-index 11a8c8df..b4c05b56 100644
+index 11a8c8df24bafe89d00c3ccbd53c57b79875496a..b4c05b56e692a053e1b2279e7b0c62b1c322c886 100644
 --- a/sdk/platform/opxy-1.2.1/lfo.hpp
 +++ b/sdk/platform/opxy-1.2.1/lfo.hpp
 @@ -19,6 +19,9 @@ u32 group_value(u32 track);
@@ -822,7 +822,7 @@ index 11a8c8df..b4c05b56 100644
  i32 step(u32 track, u32 index, i32 value, const i32* event);
  i32 value(u32 project, u32 track, u32 index);
 diff --git a/sdk/platform/opxy-1.2.1/lfo_stock.cpp b/sdk/platform/opxy-1.2.1/lfo_stock.cpp
-index 8626e7f7..773a1190 100644
+index 8626e7f740d07051716d6f6b923ad189f1d62443..773a11904bccc9c745b7ffd0e2551daa0717d398 100644
 --- a/sdk/platform/opxy-1.2.1/lfo_stock.cpp
 +++ b/sdk/platform/opxy-1.2.1/lfo_stock.cpp
 @@ -12,6 +12,12 @@ u32 animate(u32 controller, u32 position, i32 target, u32 duration) {
@@ -839,7 +839,7 @@ index 8626e7f7..773a1190 100644
  u32 group_value(u32 track) {
      return stock<u32(u32, u32, u32)>(0x8d5ac910)(0x86bd027c, track, 26);
 diff --git a/sdk/platform/opxy-1.2.1/synth_controls.cpp b/sdk/platform/opxy-1.2.1/synth_controls.cpp
-index af0d91fe..da7188b7 100644
+index 3546af7150320ab90449f0f406ed6301eba34687..af429c6e58ba0671a6945a928fcb8f6bf2bfd7fe 100644
 --- a/sdk/platform/opxy-1.2.1/synth_controls.cpp
 +++ b/sdk/platform/opxy-1.2.1/synth_controls.cpp
 @@ -1,3 +1,7 @@
@@ -850,7 +850,7 @@ index af0d91fe..da7188b7 100644
  // Stock OS 1.2.1 instrument-track encoders for synths with alternate controls.
  // Each hook replaces a CALL.A of a C function, so stock calls it with the C
  // ABI. A press of an owned synth's encoder selects the position's next
-@@ -423,6 +427,16 @@ u32 sdk_param_steps(u32 track, u32 index, u32* scale) {
+@@ -424,6 +428,16 @@ u32 sdk_param_steps(u32 track, u32 index, u32* scale) {
      // "continuous" (-1) with scale left at its preset (tested on hardware).
      if (m && index >= opxy::page_controls && (track == kSendTracks || track == kSendTracks + 1))
          return 0xffffffffu;
@@ -868,7 +868,7 @@ index af0d91fe..da7188b7 100644
  }
  
 diff --git a/sdk/platform/opxy-1.2.1/synth_pages.cpp b/sdk/platform/opxy-1.2.1/synth_pages.cpp
-index 3b8ebc19..2df85726 100644
+index 3b8ebc19f43373f547058ff51f29711f40977746..2df8572676584f3c3ac0b7e70b0c57188addf249 100644
 --- a/sdk/platform/opxy-1.2.1/synth_pages.cpp
 +++ b/sdk/platform/opxy-1.2.1/synth_pages.cpp
 @@ -37,7 +37,13 @@ u32 page_before, track_before = kAllTracks;
@@ -886,10 +886,10 @@ index 3b8ebc19..2df85726 100644
      if (track >= kTracks) { track_before = kAllTracks; return; }
      const u32 page = word(kInstrumentPage);
 diff --git a/sdk/platform/opxy-1.2.1/track_control.cpp b/sdk/platform/opxy-1.2.1/track_control.cpp
-index 12c29d48..dc4bc521 100644
+index 81f161460462449b51b17e9cbe348defac9a8735..1800fa9e7e1b7d2b54507c34ed3287f4a4ea2b91 100644
 --- a/sdk/platform/opxy-1.2.1/track_control.cpp
 +++ b/sdk/platform/opxy-1.2.1/track_control.cpp
-@@ -499,6 +499,9 @@ extern "C" void sdk_gui_tick() {
+@@ -555,6 +555,9 @@ extern "C" void sdk_gui_tick() {
                  for (u32 p = 0; p < control::track_parameters; ++p) input.values[u][p] = live(u, p);
              for (u32 u = 0; u < control::all_tracks; ++u) {
                  i32& last = input.values[u][control::track_parameters - 1];
@@ -900,7 +900,7 @@ index 12c29d48..dc4bc521 100644
              }
              for (u32 i = 0; i < applied_count; ++i)
 diff --git a/sdk/platform/opxy-1.2.1/track_control_project.cpp b/sdk/platform/opxy-1.2.1/track_control_project.cpp
-index c53fbdea..a40a6b86 100644
+index c53fbdead64e87845f01c56d4b700890255a2fa2..a40a6b86abb3e918f5d472bb842bd14c5bf0682d 100644
 --- a/sdk/platform/opxy-1.2.1/track_control_project.cpp
 +++ b/sdk/platform/opxy-1.2.1/track_control_project.cpp
 @@ -21,6 +21,11 @@ extern "C" void sdk_control_kept_load(const char* path) __asm__("sdk_control_kep
@@ -970,7 +970,7 @@ index c53fbdea..a40a6b86 100644
      for (u32 n = 0; n < sdk_control_machine_count; ++n) {
 diff --git a/tests/test_aux_lfo_review.py b/tests/test_aux_lfo_review.py
 new file mode 100644
-index 00000000..15ba8fcf
+index 0000000000000000000000000000000000000000..15ba8fcffaf200322b0513e37a2f74b53c15f7dc
 --- /dev/null
 +++ b/tests/test_aux_lfo_review.py
 @@ -0,0 +1,28 @@
@@ -1003,7 +1003,7 @@ index 00000000..15ba8fcf
 +            with self.assertRaises(ValueError):
 +                review(image)
 diff --git a/tests/test_pipeline.py b/tests/test_pipeline.py
-index a3fa1b03..62fa177e 100644
+index 874ecd3d0ed1c16525eccb180cce20e91ea9d429..c70b86f2b32b3ca96a0a8077d763cf22eb0c6bab 100644
 --- a/tests/test_pipeline.py
 +++ b/tests/test_pipeline.py
 @@ -111,7 +111,7 @@ class Services(unittest.TestCase):
@@ -1013,16 +1013,16 @@ index a3fa1b03..62fa177e 100644
 -                                          ('checkpoint', 'checkpoint_control', 'control', 'aux', 'players', 'master_filter', 'aux_menu', 'motion_runtime', 'input_monitor', 'input_audio', 'input_overlay', 'live_input', 'mixer', 'drum_sends', 'track_stage', 'drum_locks',
 +                                          ('checkpoint', 'checkpoint_control', 'control', 'aux', 'aux_lfo', 'players', 'master_filter', 'aux_menu', 'motion_runtime', 'input_monitor', 'input_audio', 'input_overlay', 'live_input', 'mixer', 'drum_sends', 'track_stage', 'drum_locks',
                                             'drumline', 'synth_shift', 'played_pad', 'idle', 'block_trims',
-                                            'output_slack', 'late_blocks', 'aux_brain', 'kit_controls', 'amp_envelope', 'device_identity',
-                                            'telemetry', 'sample_studio', 'master_bus', 'track_instrument', 'player_lifecycle', 'player_buttons', 'player_project', 'rom_float', 'l2_loader', 'fast_memory')])
+                                            'output_slack', 'late_blocks', 'aux_brain', 'kit_controls', 'amp_envelope', 'track_envelope', 'device_identity',
+                                            'telemetry', 'sample_studio', 'master_bus', 'track_instrument', 'player_lifecycle', 'player_buttons', 'player_project', 'player_loops', 'player_global', 'rom_float', 'l2_loader', 'fast_memory')])
 @@ -135,10 +135,18 @@ class Services(unittest.TestCase):
          self.assertNotIn('drumline_page', native.service_users(machines))
          self.assertIn('drumline_page', native.service_users(paged))
          self.assertEqual(steps(paged), [u for u in units if native.UNIT_SERVICES.get(u) not in
 -                                        ('checkpoint', 'checkpoint_control', 'control', 'aux', 'players', 'master_filter', 'aux_menu', 'motion_runtime', 'input_monitor', 'input_audio', 'input_overlay', 'live_input', 'track_stage', 'synth_shift', 'played_pad',
 +                                        ('checkpoint', 'checkpoint_control', 'control', 'aux', 'aux_lfo', 'players', 'master_filter', 'aux_menu', 'motion_runtime', 'input_monitor', 'input_audio', 'input_overlay', 'live_input', 'track_stage', 'synth_shift', 'played_pad',
-                                          'idle', 'block_trims', 'output_slack', 'late_blocks', 'aux_brain', 'kit_controls', 'amp_envelope',
-                                          'device_identity', 'telemetry', 'sample_studio', 'master_bus', 'track_instrument', 'player_lifecycle', 'player_buttons', 'player_project', 'rom_float', 'l2_loader', 'fast_memory')])
+                                          'idle', 'block_trims', 'output_slack', 'late_blocks', 'aux_brain', 'kit_controls', 'amp_envelope', 'track_envelope',
+                                          'device_identity', 'telemetry', 'sample_studio', 'master_bus', 'track_instrument', 'player_lifecycle', 'player_buttons', 'player_project', 'player_loops', 'player_global', 'rom_float', 'l2_loader', 'fast_memory')])
          self.assertEqual(native.subset(paged, paged[:1]).extensions, (page,))
 +        from tooling.aux_lfo_profile import configure
 +        configure(profile)
@@ -1037,7 +1037,7 @@ index a3fa1b03..62fa177e 100644
          self.assertEqual(set(native.object_services(machines).values()), {'samples', 'octaves', 'drums', 'extensions'})
 diff --git a/tooling/aux_lfo_duck_stock.py b/tooling/aux_lfo_duck_stock.py
 new file mode 100644
-index 00000000..3a05a10c
+index 0000000000000000000000000000000000000000..3a05a10c2efd6cd2f406c18e36e6246889cac1b7
 --- /dev/null
 +++ b/tooling/aux_lfo_duck_stock.py
 @@ -0,0 +1,68 @@
@@ -1111,7 +1111,7 @@ index 00000000..3a05a10c
 +    path.write_text('\n'.join(lines) + '\n')
 diff --git a/tooling/aux_lfo_profile.py b/tooling/aux_lfo_profile.py
 new file mode 100644
-index 00000000..f5060884
+index 0000000000000000000000000000000000000000..f5060884a889fb6a61eb99574197b99cde78e142
 --- /dev/null
 +++ b/tooling/aux_lfo_profile.py
 @@ -0,0 +1,22 @@
@@ -1139,7 +1139,7 @@ index 00000000..f5060884
 +    check_patch_boundaries(profile, len(profile['patches']))
 diff --git a/tooling/aux_lfo_review.py b/tooling/aux_lfo_review.py
 new file mode 100644
-index 00000000..42d52dd9
+index 0000000000000000000000000000000000000000..42d52dd97d7eb53d3b7117403b2e39007372e664
 --- /dev/null
 +++ b/tooling/aux_lfo_review.py
 @@ -0,0 +1,21 @@
@@ -1165,10 +1165,10 @@ index 00000000..42d52dd9
 +        return match[0].replace('ILLEGAL', 'BLACKFIN_PLUS_STOCK') if begin <= int(match[1], 16) < begin + size else match[0]
 +    return re.sub(r'^\s*([0-9a-f]+):[^\n]*\bILLEGAL\b[^\n]*', label, disassembly, flags=re.MULTILINE)
 diff --git a/tooling/native.py b/tooling/native.py
-index d5960155..cd83a712 100644
+index 05e008a41bd8375a4e80770b3c5fb02cf70ee4d5..733bd2ca70c0be305458bc86a20486a1ca55d29a 100644
 --- a/tooling/native.py
 +++ b/tooling/native.py
-@@ -287,6 +287,9 @@ def configuration(entries=None, layout=None, memory=STANDARD, late=False):
+@@ -349,6 +349,9 @@ def configuration(entries=None, layout=None, memory=STANDARD, late=False):
          [extensions.extension_at(e['extension']) for e in entries or () if 'extension' in e]),
          {**{key: e[key] for e in entries or () for key in COLLECTION_INPUTS if key in e},
           **({LATE_BLOCKS: True} if late else {})})
@@ -1178,7 +1178,7 @@ index d5960155..cd83a712 100644
      extensions.check_coverage(profile, machines.extensions)
      # The deprecated idle's send hook (send_fx.cpp) reads stock data fast_memory moves at its stock addresses.
      require(not {'idle', data_moves.SERVICE} <= {c for e in machines.extensions for c in e.capabilities},
-@@ -755,6 +758,9 @@ UNIT_SERVICES = dict.fromkeys(('sample_machines', 'sample_hooks', 'sample_callba
+@@ -834,6 +837,9 @@ UNIT_SERVICES = dict.fromkeys(('sample_machines', 'sample_hooks', 'sample_callba
                                 'sample_progress_stock', 'pad_assignment', 'pad_assignment_stock', 'drum_page',
                                 'drum_controls_stock', 'sample_slice_clock', 'drum_display_stock', 'sample_overview', 'sample_overview_stock'), 'samples')
  UNIT_SERVICES.update(dict.fromkeys(('players', 'player_hooks'), 'players'))
@@ -1188,7 +1188,7 @@ index d5960155..cd83a712 100644
  UNIT_SERVICES['keyboard_octaves'] = 'octaves'
  # The l2_loader capability's run-time loader, its request, benchmark-status and background-tick hooks
  # (tooling/l2_loader.py).
-@@ -912,6 +918,7 @@ def service_users(machines):
+@@ -1029,6 +1035,7 @@ def service_users(machines):
              [rom_float.KEY for m in rom_float.users(machines)] +
              (['master_filter'] if any(e.master_processor is not None for e in extensions_of(machines)) else []) +
              (['drumline_page'] if any(e.drumline_page is not None for e in extensions_of(machines)) else []) +
@@ -1196,7 +1196,7 @@ index d5960155..cd83a712 100644
              (['sampleStudio'] if studio else []) +
              [c for e in extensions_of(machines) for c in extensions.active_capabilities(e)] +
              ([LATE_BLOCKS_USER] if collection_inputs(machines).get(LATE_BLOCKS) else []))
-@@ -1410,7 +1417,7 @@ def adapter_source(folder, m, step, sweep, services, memory=voice_heap.STANDARD)
+@@ -1560,7 +1567,7 @@ def adapter_source(folder, m, step, sweep, services, memory=voice_heap.STANDARD)
  
  
  def compile_collection(directory, toolchain, compiler, profile, machines, definitions, version, profiling=True,
@@ -1205,7 +1205,7 @@ index d5960155..cd83a712 100644
      """Compile every machine and link those that fit (linked_machines), labelled with the
      release version; return the module bytes, report and patched profile. With `mix` the
      diagnostic runner ends with the mixed workload (tooling/benchmark.py mix_unit); without
-@@ -1486,6 +1493,12 @@ def compile_collection(directory, toolchain, compiler, profile, machines, defini
+@@ -1637,6 +1644,12 @@ def compile_collection(directory, toolchain, compiler, profile, machines, defini
          folder = obj.parent
          folder.mkdir(parents=True, exist_ok=True)
          if m is None:
@@ -1218,7 +1218,7 @@ index d5960155..cd83a712 100644
              source = sdk_unit if input_features else plain_sdk_unit
              return build_sdk_unit(gcc, tools, source(folder, step), obj, sdk_asm)
          if step.startswith('source:'):
-@@ -1825,14 +1838,18 @@ def sdk_unit_source(machines, defines, headers, services, version, chosen_source
+@@ -2005,14 +2018,18 @@ def sdk_unit_source(machines, defines, headers, services, version, chosen_source
      extension_defines = tuple(defines) + (() if input_features else ('-DOPXY_PLAIN_EXTENSIONS',))
  
      def source(folder, step):
@@ -1239,7 +1239,7 @@ index d5960155..cd83a712 100644
          if not overlay and step == 'aux_hooks':
              return 'as', TEMPLATES + 'aux_hooks.s', ('--defsym', 'OPXY_STOCK_AUX_MENU=1')
          if step == 'telemetry_protocol':
-@@ -2187,6 +2204,9 @@ def check_module(directory, tools, profile, machines, profiling=True, runtime_me
+@@ -2369,6 +2386,9 @@ def check_module(directory, tools, profile, machines, profiling=True, runtime_me
      execute([tools['objcopy'], '-O', 'binary', elf, directory / 'module.bin'])
      require(read(directory / 'module.bin') == module, 'Independent ELF extraction disagrees')
      disassembly = execute([tools['objdump'], '-h', '-dr', elf])
@@ -1249,7 +1249,7 @@ index d5960155..cd83a712 100644
      # The startup label thunk uses Blackfin+ absolute CALL/JUMP forms objdump
      # cannot decode; its exact bytes are checked against the stock targets.
      label = symbols[startup_label.SYMBOL]
-@@ -2659,7 +2679,8 @@ def verification(stock, catalog, package, toolchain, compiler, *, require_record
+@@ -2841,7 +2861,8 @@ def verification(stock, catalog, package, toolchain, compiler, *, require_record
          temporary = Path(temporary)
          module, report, patch_profile = compile_collection(temporary, toolchain, compiler, profile, machines,
                                                             definitions, package_version(package), profiling, sweep,
@@ -1259,7 +1259,7 @@ index d5960155..cd83a712 100644
          require(report['profiling'] is profiling, 'Compile profiling differs from manifest')
          expected_assets = prepare_assets(catalog, profile, linked_in(machines, report))
          expected_assets['os.ldr'] = assemble(stock, module, patch_profile, profile, len(profile['patches']),
-@@ -2722,7 +2743,8 @@ def build(out, toolchain, compiler, stock_os, stock_content, entries=None, layou
+@@ -2904,7 +2925,8 @@ def build(out, toolchain, compiler, stock_os, stock_content, entries=None, layou
      analysis.mkdir()
      version = startup_label.release_version()
      module, report, patch_profile = compile_collection(analysis, toolchain, compiler, profile, machines,
@@ -1269,7 +1269,7 @@ index d5960155..cd83a712 100644
      prepared = prepare_assets(catalog, profile, linked_in(machines, report))
      prepared['os.ldr'] = assemble(stock, module, patch_profile, profile, len(profile['patches']),
                                    set(report['services']), profiling)
-@@ -2784,8 +2806,8 @@ def main(argv=None, command=None):
+@@ -2966,8 +2988,8 @@ def main(argv=None, command=None):
      else:
          parser.add_argument('--out', type=Path, required=True)
          add_overwrite_argument(parser)
@@ -1279,7 +1279,7 @@ index d5960155..cd83a712 100644
          parser.add_argument('--stock-content', type=Path, default=STOCK_CONTENT,
                              help="the folder holding op1_factory.json (default: this repository's copy)")
      if command != 'verify':  # a package records its own collection
-@@ -2840,7 +2862,8 @@ def main(argv=None, command=None):
+@@ -3028,7 +3050,8 @@ def main(argv=None, command=None):
              output = fresh_output(args.out, args.overwrite, [*tools, *(m.root for m in machines)])
              _module, report, _patches = compile_collection(output, *tools, profile, machines, definitions,
                                                             startup_label.release_version(), args.profiling == 'on',
