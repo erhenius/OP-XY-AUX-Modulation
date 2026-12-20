@@ -24,7 +24,7 @@ python3 "$aux_repo/verification/run_checks.py" --sdk "$PWD" --stock "$stock_os"
 python3 sdk.py build --extension "$aux_repo/extension/aux_lfo" --stock-os "$stock_os" --profiling off --out ../aux-modulation-build
 ```
 
-The checks exercise the four source families, alternate trigger and waveform choices, GUI and audio parameter routing, project save and restore, and selection across both FX sends and Morph. They require a C++11 host compiler with undefined-behavior sanitizer support. Device playback and native build verification are separate from the host fixtures.
+The checks exercise the four source families, alternate trigger and waveform choices, GUI and audio parameter routing, project save and restore, and selection across both FX sends and Morph. They require a C++17 host compiler with undefined-behavior sanitizer support. Device playback and native build verification are separate from the host fixtures.
 
 ## Install with the Open-XY CLI
 

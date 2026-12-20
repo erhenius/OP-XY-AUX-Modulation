@@ -49,7 +49,7 @@ def main():
         if not element.exists():
             element = fixture / "aux_lfo_element.cpp"
         binary = fixture / "runtime-tests"
-        cmd = [args.cxx, "-std=c++11", "-O2", "-Wall", "-Werror", "-DOPXY_AUX_LFO",
+        cmd = [args.cxx, "-std=c++17", "-O2", "-Wall", "-Werror", "-DOPXY_AUX_LFO",
                         "-fsanitize=undefined", "-fno-sanitize-recover=all", "-pipe",
                         "-I" + str(fixture), "-I" + str(sdk / "sdk/include"),
                         "-I" + str(sdk / "sdk/platform"), str(HERE / "runtime_host.cpp"),

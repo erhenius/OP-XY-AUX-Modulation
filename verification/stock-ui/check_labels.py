@@ -15,7 +15,7 @@ with tempfile.TemporaryDirectory() as folder:
     shutil.copyfile(original, temp / 'lfo.cpp.fixture')
     for selected in (False, True):
         source = Path(__file__).with_name('test_labels.cpp') if selected else original
-        command = ['c++', '-std=c++11', '-O2', '-Wall', '-Werror', '-fsanitize=undefined',
+        command = ['c++', '-std=c++17', '-O2', '-Wall', '-Werror', '-fsanitize=undefined',
                    '-fno-sanitize-recover=all', '-I' + str(temp), '-I' + str(platform),
                    '-I' + str(sdk / 'sdk/include')]
         if selected:

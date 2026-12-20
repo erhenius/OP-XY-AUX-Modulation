@@ -84,7 +84,7 @@ int main() {
         (target / source).write_bytes((platform / source).read_bytes())
     (target / 'test.cpp').write_text('#include <initializer_list>\n' + fixture)
     binary = target / 'run'
-    subprocess.run([os.environ.get('CXX', 'c++'), '-std=c++11', '-O2', '-Wall', '-Werror', '-DOPXY_AUX_LFO=1',
+    subprocess.run([os.environ.get('CXX', 'c++'), '-std=c++17', '-O2', '-Wall', '-Werror', '-DOPXY_AUX_LFO=1',
                     '-I' + str(target), '-I' + str(sdk / 'sdk/include'), '-I' + str(platform),
                     str(target / 'test.cpp'), '-o', str(binary)], check=True)
     subprocess.run([str(binary)], check=True)

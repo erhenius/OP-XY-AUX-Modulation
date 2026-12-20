@@ -18,7 +18,7 @@ def main():
     tests=Path(__file__).resolve().parent
     with tempfile.TemporaryDirectory() as work:
         folder=Path(work)
-        compiler=[os.environ.get("CXX","c++"),"-std=c++11","-O2","-Wall","-Wextra","-Werror","-fsanitize=undefined","-fno-sanitize-recover=all"]
+        compiler=[os.environ.get("CXX","c++"),"-std=c++17","-O2","-Wall","-Wextra","-Werror","-fsanitize=undefined","-fno-sanitize-recover=all"]
         for name,files in (("element",["element_stock.cpp","tests/test_element.cpp"]),("duck",["test_duck.cpp"]),("value-random",["test_value_random.cpp"])):
             module=tests/name
             binary=folder/name

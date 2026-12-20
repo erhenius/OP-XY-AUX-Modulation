@@ -38,7 +38,7 @@ From the workspace root, set the two paths and run the host tests.
 ```sh
 element=aux-lfo-work/a2/modules/element
 sdk=aux-lfo-work/a2/base/sdk/sdk
-c++ -std=c++11 -O2 -Wall -Wextra -Werror -fsanitize=undefined \
+c++ -std=c++17 -O2 -Wall -Wextra -Werror -fsanitize=undefined \
   -fno-sanitize-recover=all -I"$element/tests/mock" -I"$element" -I"$sdk/include" \
   "$element/element_stock.cpp" "$element/tests/test_element.cpp" -o /tmp/test-aux-element
 /tmp/test-aux-element

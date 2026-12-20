@@ -24,7 +24,7 @@ Run from the module directory, using the private OS and SDK checked out locally.
 
 ```sh
 python3 test_stock.py /path/to/open-xy-0.0.7 /path/to/private/stock.os.ldr
-c++ -std=c++11 -O2 -Wall -Wextra -Werror -fsanitize=undefined \
+c++ -std=c++17 -O2 -Wall -Wextra -Werror -fsanitize=undefined \
   -I/path/to/open-xy-0.0.7/sdk/include test_duck.cpp -o /tmp/test-duck
 /tmp/test-duck
 ```

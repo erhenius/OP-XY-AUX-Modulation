@@ -27,10 +27,10 @@ The tempo input is the stock audio-side word at 0x840426f4. The lower half of K1
 
 ## Run the checks
 
-From this directory, set `OPEN_XY_SDK` to the pinned SDK checkout and `OP_XY_STOCK` to your stock 1.2.1 image. The test requires C++11, Python 3 and the SDK's Python reader. Its private sine-table check reads the authenticated image in memory.
+From this directory, set `OPEN_XY_SDK` to the pinned SDK checkout and `OP_XY_STOCK` to your stock 1.2.1 image. The test requires C++17, Python 3 and the SDK's Python reader. Its private sine-table check reads the authenticated image in memory.
 
 ```sh
-c++ -std=c++11 -O2 -Wall -Wextra -Werror -fsanitize=undefined \
+c++ -std=c++17 -O2 -Wall -Wextra -Werror -fsanitize=undefined \
   -fno-sanitize-recover=all -I"$OPEN_XY_SDK/sdk/include" \
   test_value_random.cpp -o /tmp/test-value-random
 /tmp/test-value-random
