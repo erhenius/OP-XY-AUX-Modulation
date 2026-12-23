@@ -1,12 +1,24 @@
 # AUX Modulation for OP-XY
 
+## SDK 2 development on main
+
+[Open-XY SDK 2 · 387f6132](https://github.com/etcetc000/open-xy/commit/387f61321ff725949a370529003f1bffd57339d8) · [SDK 1.46 source](https://github.com/erhenius/OP-XY-AUX-Modulation/tree/85ff845bc61ed738d9233b967d3bcd6e08111fc3)
+
+The host suite covers the AUX logic. Independent FX modulation still needs a device service. See [Open-XY #669](https://github.com/etcetc000/open-xy/issues/669). The existing standalone firmware package stays on SDK 1.46.
+
+With the pinned SDK in a sibling folder named `open-xy`, run this check from the repository root.
+
+```sh
+python3.12 -B ../open-xy/sdk.py test --extension extension/aux_lfo --no-cpu
+```
+
 Give FX I and FX II their own modulation sources. Duck a reverb tail from a kick, tip the XY to move a delay parameter, or run different LFOs on the two sends. With Morph installed on the CV track, its movement can follow a third independent source. Each track and pattern remembers its choice.
 
 **Earlier SDK 1.42 collection.** The Open-XY 0.0.8 collection for OP-XY OS 1.2.1 includes the `aux_lfo` extension. A fresh build reproduced the baseline firmware digest. For a standalone build, use this repository’s documented SDK requirements. [Collection build and verification](https://github.com/erhenius/OP-XY-Mic-Trigger/blob/c6eddfa88a5ca1095d13f3c20a773ff55aa68e36/docs/BUILDING.md#sdk-142-collection-build)
 
-## SDK 1.46 source
+## Legacy SDK 1.46 source
 
-**[Download the SDK 1.46 source ZIP](https://github.com/erhenius/OP-XY-AUX-Modulation/raw/refs/heads/main/release/AUX-Modulation-1.0.1-rc.3.zip)** · [Open-XY v0.0.8.5](https://github.com/etcetc000/open-xy/tree/v0.0.8.5) · OP-XY OS 1.2.1
+**[Download the SDK 1.46 source ZIP](https://github.com/erhenius/OP-XY-AUX-Modulation/raw/85ff845bc61ed738d9233b967d3bcd6e08111fc3/release/AUX-Modulation-1.0.1-rc.3.zip)** · [Open-XY v0.0.8.5](https://github.com/etcetc000/open-xy/tree/v0.0.8.5) · OP-XY OS 1.2.1
 
 The host checks passed. The Linux Blackfin development build matched a fresh rebuild. Hardware testing is pending. This package contains source code. Supply your own stock OS for the build.
 

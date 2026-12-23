@@ -1,5 +1,7 @@
 # Building AUX Modulation
 
+> For current development, use the [SDK 2 checks on main](../README.md). The packaging and device instructions below refer to earlier releases. For the 1.46 build, start from the [matching source](https://github.com/erhenius/OP-XY-AUX-Modulation/tree/85ff845bc61ed738d9233b967d3bcd6e08111fc3).
+
 To build with the Open-XY CLI, start with the AUX Modulation source folder, Git and Python 3.11 or newer. The commands below prepare a private SDK checkout and build firmware containing this extension on its own. If your XY already runs other community machines or extensions, include them in the same build and supply your previous layout as described in the pinned SDK build guide.
 
 From the root of AUX Modulation, run the following in one shell. Pick an unused path for the SDK checkout and build output.
