@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "aux_modulation",
+  "status": "prototype",
+  "sdk": {
+    "version": "2.0.0",
+    "commit": "87794526be0cb18f8de28b8b303408a2c9d74066"
+  },
+  "profile": "opxy-1.2.1",
+  "headers": "include",
+  "units": [
+    {
+      "source": "Controller.cpp",
+      "role": "gui"
+    },
+    {
+      "source": "Audio.cpp",
+      "role": "audio"
+    }
+  ],
+  "requires": []
+}

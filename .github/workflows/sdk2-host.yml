@@ -1,4 +1,4 @@
-name: SDK 2 host checks
+name: SDK 2 local extension
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -22,3 +22,85 @@ jobs:
       - name: Test independent AUX sends and source selection
         working-directory: source
         run: python3.12 -IB tools/check_sdk2.py ../open-xy --sanitize
+  blackfin:
+    runs-on: windows-latest
+    steps:
+      - name: Use source line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: etcetc000/open-xy
+          ref: 87794526be0cb18f8de28b8b303408a2c9d74066
+          path: open-xy
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch the SDK-verified compiler
+        working-directory: open-xy
+        run: python -B sdk.py toolchain fetch
+      - name: Link aux_lfo independently without a stock OS
+        working-directory: open-xy
+        run: python -B sdk.py compile --allow-local-platform-extensions --extension ../source/sdk2/aux_lfo --out "${{ runner.temp }}/aux_lfo-dev"
+  combined_host:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: etcetc000/open-xy
+          ref: 87794526be0cb18f8de28b8b303408a2c9d74066
+          path: open-xy
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          repository: erhenius/OP-XY-Bar-Controls
+          ref: ee6b21a90e0340df4c6de0d77815afc6842f16a9
+          path: bar
+          persist-credentials: false
+      - name: Test independent AUX sends and source selection
+        working-directory: source
+        run: python3.12 -IB tools/check_sdk2.py ../open-xy --sanitize --with-bar ../bar/sdk2/bar_controls
+  together:
+    runs-on: windows-latest
+    steps:
+      - name: Use source line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: etcetc000/open-xy
+          ref: 87794526be0cb18f8de28b8b303408a2c9d74066
+          path: open-xy
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          repository: erhenius/OP-XY-Bar-Controls
+          ref: ee6b21a90e0340df4c6de0d77815afc6842f16a9
+          path: bar
+          persist-credentials: false
+      - name: Check both extension descriptors together
+        working-directory: open-xy
+        run: python -B sdk.py test --extension ../source/sdk2/aux_lfo --extension ../bar/sdk2/bar_controls --allow-local-platform-extensions --no-cpu
+      - name: Fetch the SDK-verified compiler
+        working-directory: open-xy
+        run: python -B sdk.py toolchain fetch
+      - name: Link both local services without a stock OS
+        working-directory: open-xy
+        run: python -B sdk.py compile --allow-local-platform-extensions --extension ../bar/sdk2/bar_controls --extension ../source/sdk2/aux_lfo --out "${{ runner.temp }}/combined-dev"

@@ -1,0 +1,12 @@
+{
+  "id": "aux_lfo",
+  "name": "AUX modulation",
+  "sdk": "^2.0",
+  "description": "Local SDK 2 AUX modulation service. Requires AUX platform delivery for hardware.",
+  "claims": [],
+  "actions": [],
+  "motion": true,
+  "platformExtensions": [
+    "platform/aux_modulation"
+  ]
+}
