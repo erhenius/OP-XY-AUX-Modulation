@@ -46,6 +46,12 @@ jobs:
       - name: Link aux_lfo independently without a stock OS
         working-directory: open-xy
         run: python -B sdk.py compile --allow-local-platform-extensions --extension ../source/sdk2/aux_lfo --out "${{ runner.temp }}/aux_lfo-dev"
+      - name: Identify any initializer in a rejected module
+        if: failure()
+        shell: pwsh
+        run: |
+          Get-ChildItem "${{ runner.temp }}/aux_lfo-dev" -Filter module.map -Recurse -ErrorAction SilentlyContinue |
+            Select-String -Pattern '\.(ctors|init_array)' -Context 0,2
   combined_host:
     runs-on: ubuntu-24.04
     steps:
@@ -104,3 +110,9 @@ jobs:
       - name: Link both local services without a stock OS
         working-directory: open-xy
         run: python -B sdk.py compile --allow-local-platform-extensions --extension ../bar/sdk2/bar_controls --extension ../source/sdk2/aux_lfo --out "${{ runner.temp }}/combined-dev"
+      - name: Identify any initializer in a rejected module
+        if: failure()
+        shell: pwsh
+        run: |
+          Get-ChildItem "${{ runner.temp }}/combined-dev" -Filter module.map -Recurse -ErrorAction SilentlyContinue |
+            Select-String -Pattern '\.(ctors|init_array)' -Context 0,2

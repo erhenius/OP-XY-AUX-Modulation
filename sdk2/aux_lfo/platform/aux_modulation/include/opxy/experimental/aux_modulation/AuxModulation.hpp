@@ -32,9 +32,9 @@ constexpr unsigned lane(Target t) {
 
 constexpr bool valid(Mode mode) { return static_cast<u8>(mode) <= static_cast<u8>(Mode::DuckNote); }
 
-/// One project, in CV / FX I / FX II order. Access only on the control side.
+/// Value-initialize with Bank{}. One project, in CV / FX I / FX II order. Access only on the control side.
 struct Bank {
-    Mode saved[lanes][patterns]{};
+    Mode saved[lanes][patterns];
     static constexpr unsigned bytes = lanes * patterns;
 
     /// Decoded lfoModes payload. Only call after checking the project identity.
@@ -109,14 +109,14 @@ inline Tick snapshot(const Bank& bank, Tick t) {
     return t;
 }
 
-/// One instance per audio owner. No allocation, I/O, locks or UI calls.
+/// Value-initialize with Sources{} once per audio owner. No allocation, I/O, locks or UI calls.
 class Sources {
     struct Voice {
-        ValueRandomState oscillator{};
-        u32 generation{}, pattern{};
-        Mode mode = Mode::Stock;
+        ValueRandomState oscillator;
+        u32 generation, pattern;
+        Mode mode;
     };
-    Voice voices[lanes]{};
+    Voice voices[lanes];
 
 public:
     /// False leaves the entire stock result untouched, including destination.
@@ -171,4 +171,6 @@ public:
         }
     }
 };
+// The loader clears BSS and never runs constructors.
+static_assert(__is_trivial(Bank) && __is_trivial(Sources), "AUX state must support zero initialization");
 } // namespace aux_lfo::v2

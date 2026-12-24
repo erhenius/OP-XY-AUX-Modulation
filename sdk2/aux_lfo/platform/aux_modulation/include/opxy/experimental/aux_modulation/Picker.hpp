@@ -62,8 +62,9 @@ struct Context {
     }
 };
 
+/// Value-initialize with Picker{} so there is no selection on startup.
 class Picker {
-    Context opened{};
+    Context opened;
 
 public:
     bool open(const Context& c) {
@@ -91,4 +92,5 @@ public:
         }
     }
 };
+static_assert(__is_trivial(Picker), "AUX picker must support zero initialization");
 } // namespace aux_lfo::v2
