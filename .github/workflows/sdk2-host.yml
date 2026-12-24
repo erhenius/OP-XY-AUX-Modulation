@@ -13,12 +13,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: etcetc000/open-xy
-          ref: 387f61321ff725949a370529003f1bffd57339d8
+          ref: 87794526be0cb18f8de28b8b303408a2c9d74066
           path: open-xy
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Check portable source
+      - name: Test independent AUX sends and source selection
         working-directory: source
-        run: python3.12 -B ../open-xy/sdk.py test --extension extension/aux_lfo --no-cpu
+        run: python3.12 -IB tools/check_sdk2.py ../open-xy --sanitize
